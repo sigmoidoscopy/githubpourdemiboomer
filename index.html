@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GitHub expliqué simplement aux médecins généralistes : conserver, comparer et partager les documents et petits outils créés avec une IA, sans données patients.">
+  <meta name="theme-color" content="#173f35">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://sigmoidoscopy.github.io/githubpourdemiboomer/">
+  <meta property="og:title" content="GitHub sans jargon — pour médecins généralistes">
+  <meta property="og:description" content="Votre chat IA oublie. GitHub, lui, se souvient. Un guide concret pour garder la main sur vos documents et vos outils créés avec une IA.">
+  <meta property="og:image" content="https://sigmoidoscopy.github.io/githubpourdemiboomer/assets/social-card.png">
+  <meta property="og:image:alt" content="GitHub sans jargon, le guide concret pour les médecins généralistes">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sigmoidoscopy.github.io/githubpourdemiboomer/assets/social-card.png">
+  <title>GitHub sans jargon — Guide pour médecins généralistes</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-6a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M8 10c5 0 3-4 8-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="M12 8v5M12 16.5v.1"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M8 7V3h8l4 4v10h-2M4 7h8l4 4v10H4z"/><path d="M12 7v5h4M7 15h6M7 18h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 4 4.9V20"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4zM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8zM5 14l.7 1.8 1.8.7-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 13v7H4V6h7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/><path d="M17 12h.1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.8-1L20 12M4 12l2.1 5a7 7 0 0 0 11.8-1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 4h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v11H3z"/><path d="M3 6V4h7l2 3"/></symbol>
+    <symbol id="i-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/></symbol>
+    <symbol id="i-pull" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M8 9h5a5 5 0 0 1 5 5v3M15 14l3 3 3-3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2z"/><path d="M12 9v5M12 17.5v.1"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="GitHub pour mon boomer — retour en haut">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M12 10v20M12 15c8 0 6-6 16-6M12 25c8 0 6 6 16 6"/><circle cx="12" cy="8" r="3"/><circle cx="12" cy="32" r="3"/><circle cx="30" cy="7" r="3"/><circle cx="30" cy="33" r="3"/></svg>
+        </span>
+        <span class="brand-copy"><strong>GitHub</strong><span>pour mon boomer</span></span>
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+        <svg class="icon menu-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon menu-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="#declic">Comprendre</a>
+        <a href="#versions">Versions & IA</a>
+        <a href="#cas-concrets">Cas concrets</a>
+        <a href="#premier-projet">Pas à pas</a>
+        <a class="button button-small button-primary nav-cta" href="#premier-projet">Je me lance <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+      <div class="hero-grid page-shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Le guide concret pour médecins généralistes</p>
+          <h1 id="hero-title">Votre chat IA oublie.<br>GitHub, lui, <em>se souvient.</em></h1>
+          <p class="hero-intro">Conservez, comparez et partagez vos fiches, protocoles et petits outils créés avec une IA. <strong>Sans devenir développeur.</strong></p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#declic">Découvrir en 10 minutes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="text-link" href="#versions">Voir un exemple concret <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-reassurance" aria-label="Informations pratiques">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg> Sans installation</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg> Sans jargon</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg> Sans données patients</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-dots" aria-hidden="true"></div>
+          <div class="floating-note floating-note-top" aria-hidden="true">
+            <span class="floating-icon"><svg class="icon"><use href="#i-refresh"/></svg></span>
+            <span><strong>3 versions</strong><small>conservées</small></span>
+          </div>
+          <div class="project-window">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span>github.com / mon-cabinet</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            </div>
+            <div class="project-body">
+              <div class="project-heading">
+                <div>
+                  <p class="mini-label">PROJET DU CABINET</p>
+                  <h2>Fiches pratiques</h2>
+                </div>
+                <span class="private-pill"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Privé</span>
+              </div>
+              <div class="project-file">
+                <span class="file-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+                <div><strong>fiche-rendez-vous.md</strong><small>Document administratif</small></div>
+                <span class="file-status">À jour</span>
+              </div>
+              <div class="history-label"><span>Historique des versions</span><span>3 commits</span></div>
+              <ol class="version-list">
+                <li class="current-version">
+                  <span class="timeline-marker"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                  <div><strong>Version relue et validée</strong><small>Aujourd’hui · par Dr Martin</small></div>
+                  <span class="version-tag">v3</span>
+                </li>
+                <li>
+                  <span class="timeline-marker"></span>
+                  <div><strong>Texte simplifié</strong><small>Hier · après retour du cabinet</small></div>
+                  <span class="version-tag">v2</span>
+                </li>
+                <li>
+                  <span class="timeline-marker"></span>
+                  <div><strong>Première proposition IA</strong><small>Lundi · brouillon initial</small></div>
+                  <span class="version-tag">v1</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+          <div class="floating-note floating-note-bottom" aria-hidden="true">
+            <span class="floating-icon floating-icon-coral"><svg class="icon"><use href="#i-refresh"/></svg></span>
+            <span><strong>Retour possible</strong><small>à tout moment</small></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom page-shell" aria-label="Les trois bénéfices">
+        <div><span>01</span><p><strong>Comprendre</strong> sans ligne de code</p></div>
+        <div><span>02</span><p><strong>Expérimenter</strong> avec une IA</p></div>
+        <div><span>03</span><p><strong>Partager</strong> en toute maîtrise</p></div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="declic" aria-labelledby="declic-title">
+      <div class="page-shell">
+        <div class="section-heading heading-split">
+          <div>
+            <p class="eyebrow"><span></span> 01 — Le déclic</p>
+            <h2 id="declic-title">Un chat répond.<br><em>GitHub fait le suivi.</em></h2>
+          </div>
+          <p>Une conversation IA est utile pour démarrer. Pour retrouver, relire et faire évoluer le résultat, il faut un véritable espace de projet.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="comparison-card chat-card">
+            <div class="comparison-topline"><span class="comparison-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span><span class="card-kicker">DANS UN CHAT IA</span></div>
+            <h3>Une conversation<br>qui file</h3>
+            <ul class="cross-list">
+              <li>Les versions se ressemblent</li>
+              <li>Le bon fichier est difficile à retrouver</li>
+              <li>Le partage se fait par copier-coller</li>
+            </ul>
+            <p class="comparison-quote">« C’était dans quelle conversation, déjà ? »</p>
+          </article>
+          <div class="comparison-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></div>
+          <article class="comparison-card github-card">
+            <div class="comparison-topline"><span class="comparison-icon"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span><span class="card-kicker">AVEC GITHUB</span></div>
+            <h3>Un projet qui garde<br>l’historique</h3>
+            <ul class="check-list">
+              <li>Chaque version est datée et commentée</li>
+              <li>Les changements sont visibles</li>
+              <li>Un retour en arrière reste possible</li>
+            </ul>
+            <p class="comparison-quote">« Voici la version relue, et voici ce qui a changé. »</p>
+          </article>
+        </div>
+
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <span class="benefit-number">01</span>
+            <svg class="icon benefit-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <h3>Retrouver la bonne version</h3>
+            <p>Fini les « final », « final 2 » et « vraiment final ». L’historique indique ce qui a changé et pourquoi.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-number">02</span>
+            <svg class="icon benefit-icon" aria-hidden="true"><use href="#i-users"/></svg>
+            <h3>Relire avant de diffuser</h3>
+            <p>Un collègue peut commenter une proposition sans écraser votre fichier. La validation laisse une trace.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-number">03</span>
+            <svg class="icon benefit-icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <h3>Revenir en arrière</h3>
+            <p>Une modification dégrade le document ou le script ? Restaurez une version précédente au lieu de tout reconstruire.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mint" id="versions" aria-labelledby="versions-title">
+      <div class="page-shell">
+        <div class="section-heading heading-centered">
+          <p class="eyebrow"><span></span> 02 — Versions & IA <span></span></p>
+          <h2 id="versions-title">Une IA propose. <em>Vous gardez la main.</em></h2>
+          <p>Suivez une fiche administrative fictive, de la première proposition à la version relue. Cliquez sur chaque étape.</p>
+        </div>
+
+        <div class="version-demo">
+          <div class="version-tabs" role="tablist" aria-label="Versions de la fiche de rendez-vous">
+            <button id="version-tab-1" type="button" role="tab" aria-selected="true" aria-controls="version-panel-1" data-version="1"><span>v1</span> Proposition IA</button>
+            <button id="version-tab-2" type="button" role="tab" aria-selected="false" aria-controls="version-panel-2" data-version="2" tabindex="-1"><span>v2</span> Version simplifiée</button>
+            <button id="version-tab-3" type="button" role="tab" aria-selected="false" aria-controls="version-panel-3" data-version="3" tabindex="-1"><span>v3</span> Version validée</button>
+          </div>
+
+          <div class="version-panel" id="version-panel-1" role="tabpanel" aria-labelledby="version-tab-1" data-panel="1">
+            <div class="document-stage">
+              <div class="paper-shadow" aria-hidden="true"></div>
+              <article class="paper-document">
+                <div class="paper-meta"><span>FICHE PRATIQUE · V1</span><span class="status-dot status-draft">Brouillon</span></div>
+                <h3>Votre rendez-vous au cabinet</h3>
+                <p>Bonjour [Prénom],</p>
+                <p>Nous vous confirmons votre rendez-vous le <mark>[date]</mark> à <mark>[heure]</mark>.</p>
+                <p>Nous vous remercions de bien vouloir prendre connaissance des informations pratiques concernant votre venue.</p>
+                <div class="paper-address"><strong>Adresse du cabinet</strong><span>[Adresse] · [Téléphone]</span></div>
+                <div class="paper-lines" aria-hidden="true"><span></span><span></span></div>
+              </article>
+            </div>
+            <aside class="version-info">
+              <span class="status-pill status-pill-draft">À relire</span>
+              <p class="mini-label">CE QUI SE PASSE</p>
+              <h3>Une base créée en quelques secondes</h3>
+              <p>Vous demandez à une IA une trame de confirmation de rendez-vous. Le résultat est utile, mais il reste à vérifier et à adapter.</p>
+              <ul class="check-list compact-list">
+                <li>Date et heure à compléter</li>
+                <li>Adresse du cabinet</li>
+                <li>Ton encore perfectible</li>
+              </ul>
+              <div class="version-lesson"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><p><strong>Le réflexe GitHub</strong>Enregistrez cette première proposition avec un message clair : « Première version générée par IA ». </p></div>
+            </aside>
+          </div>
+
+          <div class="version-panel" id="version-panel-2" role="tabpanel" aria-labelledby="version-tab-2" data-panel="2" hidden>
+            <div class="document-stage">
+              <div class="paper-shadow" aria-hidden="true"></div>
+              <article class="paper-document">
+                <div class="paper-meta"><span>FICHE PRATIQUE · V2</span><span class="status-dot status-review">En relecture</span></div>
+                <h3>Votre rendez-vous au cabinet</h3>
+                <p>Bonjour [Prénom],</p>
+                <p>Votre rendez-vous est confirmé le <mark>[date]</mark> à <mark>[heure]</mark>.</p>
+                <div class="paper-callout"><strong>Merci d’arriver 10 minutes avant.</strong><span>Pensez à apporter votre carte vitale.</span></div>
+                <div class="paper-address"><strong>Adresse du cabinet</strong><span>[Adresse] · [Téléphone]</span></div>
+                <div class="paper-lines" aria-hidden="true"><span></span><span></span></div>
+              </article>
+            </div>
+            <aside class="version-info">
+              <span class="status-pill status-pill-review">En relecture</span>
+              <p class="mini-label">CE QUI CHANGE</p>
+              <h3>Votre retour devient une nouvelle version</h3>
+              <p>Vous demandez un texte plus court et l’ajout des consignes d’arrivée. GitHub conserve les deux états.</p>
+              <ul class="check-list compact-list">
+                <li>Paragraphes superflus supprimés</li>
+                <li>Consignes d’arrivée ajoutées</li>
+                <li>Vocabulaire simplifié</li>
+              </ul>
+              <div class="version-lesson"><svg class="icon" aria-hidden="true"><use href="#i-commit"/></svg><p><strong>Le réflexe GitHub</strong>Décrivez l’intention du commit : « Simplifier le texte et ajouter les consignes d’arrivée ».</p></div>
+            </aside>
+          </div>
+
+          <div class="version-panel" id="version-panel-3" role="tabpanel" aria-labelledby="version-tab-3" data-panel="3" hidden>
+            <div class="document-stage">
+              <div class="paper-shadow" aria-hidden="true"></div>
+              <article class="paper-document validated-document">
+                <div class="paper-meta"><span>FICHE PRATIQUE · V3</span><span class="status-dot status-valid">Validée</span></div>
+                <h3>Votre rendez-vous au cabinet</h3>
+                <p>Bonjour [Prénom],</p>
+                <p>Votre rendez-vous est confirmé le <mark>[date]</mark> à <mark>[heure]</mark>.</p>
+                <div class="paper-callout"><strong>Merci d’arriver 10 minutes avant.</strong><span>Pensez à apporter votre carte vitale.</span></div>
+                <div class="paper-address"><strong>Adresse du cabinet</strong><span>[Adresse vérifiée] · [Téléphone]</span></div>
+                <div class="validation-stamp"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Relue par un collègue<br><strong>Version de référence du cabinet</strong></span></div>
+              </article>
+            </div>
+            <aside class="version-info">
+              <span class="status-pill status-pill-valid">Version de référence</span>
+              <p class="mini-label">CE QUI CHANGE</p>
+              <h3>La relecture devient explicite</h3>
+              <p>Un collègue vérifie les informations pratiques. Cette version peut alors servir de référence, avec une validation datée.</p>
+              <ul class="check-list compact-list">
+                <li>Coordonnées vérifiées</li>
+                <li>Relecture par un pair</li>
+                <li>Version de référence identifiée</li>
+              </ul>
+              <div class="version-lesson"><svg class="icon" aria-hidden="true"><use href="#i-pull"/></svg><p><strong>Le réflexe GitHub</strong>Utilisez une pull request pour demander cette relecture avant d’intégrer les changements.</p></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="diff-card">
+          <div class="diff-heading"><div><span class="card-kicker">COMPARAISON V2 → V3</span><h3>GitHub montre le changement,<br>pas seulement le résultat.</h3></div><span class="diff-badge"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Diff</span></div>
+          <div class="diff-code" tabindex="0" role="group" aria-label="Exemple de différences entre deux versions">
+            <div class="diff-line diff-context"><span class="diff-sign" aria-hidden="true"> </span><span>Votre rendez-vous est confirmé le [date] à [heure].</span></div>
+            <div class="diff-line diff-remove"><span class="diff-sign" aria-hidden="true">−</span><span><span class="sr-only">Ligne supprimée : </span>Merci de vous présenter 10 minutes avant votre rendez-vous.</span></div>
+            <div class="diff-line diff-add"><span class="diff-sign" aria-hidden="true">+</span><span><span class="sr-only">Ligne ajoutée : </span>Merci d’arriver 10 minutes avant.</span></div>
+            <div class="diff-line diff-add"><span class="diff-sign" aria-hidden="true">+</span><span><span class="sr-only">Ligne ajoutée : </span>Pensez à apporter votre carte vitale.</span></div>
+          </div>
+          <p class="diff-caption"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Les suppressions apparaissent en rouge, les ajouts en vert. Cette relecture ligne par ligne est utile pour du code comme pour du texte.</p>
+        </div>
+
+        <div class="model-code-grid">
+          <article class="model-code-card">
+            <span class="model-code-icon model-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+            <div><p class="card-kicker">VERSION DU MODÈLE D’IA</p><h3>Le moteur change</h3><p>Une mise à jour du modèle peut modifier ses réponses, ses capacités ou ses limites. <strong>GitHub ne contrôle pas cette version.</strong></p></div>
+          </article>
+          <article class="model-code-card">
+            <span class="model-code-icon code-icon"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span>
+            <div><p class="card-kicker">VERSION DE VOTRE FICHIER</p><h3>Votre travail change</h3><p>Votre document ou script passe de v1 à v2, puis v3. <strong>GitHub conserve chaque étape</strong>, son auteur et son commentaire.</p></div>
+          </article>
+        </div>
+        <p class="key-takeaway"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span><strong>À retenir :</strong> vous pouvez confier une ébauche à une IA, puis utiliser GitHub pour suivre tout ce que vous et vos collègues y changez ensuite.</span></p>
+      </div>
+    </section>
+
+    <section class="section section-white" id="cas-concrets" aria-labelledby="cases-title">
+      <div class="page-shell">
+        <div class="section-heading heading-split">
+          <div><p class="eyebrow"><span></span> 03 — Cas concrets</p><h2 id="cases-title">Par où commencer<br><em>dans votre cabinet ?</em></h2></div>
+          <p>Pas besoin d’un grand projet informatique. Choisissez un objet simple, utile et sans données patients identifiables.</p>
+        </div>
+        <div class="use-case-grid">
+          <article class="use-case-card">
+            <div class="use-case-top"><span class="use-case-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span class="use-case-tag">Documentation</span></div>
+            <h3>Fiches pratiques</h3>
+            <p>Centraliser les versions relues de vos documents administratifs et conserver la date de leur validation.</p>
+            <div class="use-case-example"><span>EXEMPLE</span> Confirmation de rendez-vous, consignes d’arrivée, informations sur les honoraires.</div>
+          </article>
+          <article class="use-case-card">
+            <div class="use-case-top"><span class="use-case-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span class="use-case-tag">Organisation</span></div>
+            <h3>Procédures du cabinet</h3>
+            <p>Comparer une ancienne procédure à sa nouvelle version et garder une trace des relectures successives.</p>
+            <div class="use-case-example"><span>EXEMPLE</span> Accueil téléphonique, gestion des absences, circuit des courriers administratifs.</div>
+          </article>
+          <article class="use-case-card">
+            <div class="use-case-top"><span class="use-case-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><span class="use-case-tag">Code assisté par IA</span></div>
+            <h3>Petits outils internes</h3>
+            <p>Faire proposer un script, le tester sur des données fictives, puis conserver chaque amélioration et correction.</p>
+            <div class="use-case-example"><span>EXEMPLE</span> Générateur de courriers types ou mise en forme de statistiques entièrement anonymes.</div>
+          </article>
+          <article class="use-case-card">
+            <div class="use-case-top"><span class="use-case-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="use-case-tag">Collaboration</span></div>
+            <h3>Ressources partagées</h3>
+            <p>Permettre à vos collaborateurs de proposer une modification via une relecture, sans écraser le fichier.</p>
+            <div class="use-case-example"><span>EXEMPLE</span> Un collègue corrige une fiche et vous demande de valider sa proposition.</div>
+          </article>
+        </div>
+        <div class="workflow-banner">
+          <div class="workflow-intro"><span class="card-kicker">LE BON RAJOUT DE L’IA</span><h3>De l’ébauche à la ressource de cabinet</h3><p>L’IA accélère la première étape. Votre relecture et GitHub sécurisent les suivantes.</p></div>
+          <ol class="workflow-steps" aria-label="Parcours d’une ressource créée avec une IA">
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span><strong>Proposer</strong><small>avec une IA</small></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-commit"/></svg></span><strong>Enregistrer</strong><small>dans GitHub</small></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><strong>Relire</strong><small>entre pairs</small></li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span><strong>Diffuser</strong><small>la version validée</small></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="lexique" aria-labelledby="lexique-title">
+      <div class="lexique-decoration" aria-hidden="true"><svg><use href="#i-branch"/></svg></div>
+      <div class="page-shell">
+        <div class="section-heading heading-split">
+          <div><p class="eyebrow eyebrow-light"><span></span> 04 — Le vocabulaire utile</p><h2 id="lexique-title">Quatre mots suffisent<br><em>pour débuter.</em></h2></div>
+          <p>Pas besoin de maîtriser la ligne de commande. Ces quatre concepts vous permettent déjà de comprendre un projet GitHub.</p>
+        </div>
+        <div class="glossary-grid">
+          <article class="glossary-card"><div class="glossary-top"><span>01</span><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></div><h3>Dépôt</h3><p class="glossary-translation">ou <em>repository</em></p><p>Le classeur du projet : ses fichiers, son historique et ses réglages de partage.</p><div class="glossary-example">« Le dépôt des fiches du cabinet »</div></article>
+          <article class="glossary-card"><div class="glossary-top"><span>02</span><svg class="icon" aria-hidden="true"><use href="#i-commit"/></svg></div><h3>Commit</h3><p class="glossary-translation">ou point de sauvegarde</p><p>Une version enregistrée, accompagnée d’un message qui explique le changement.</p><div class="glossary-example">« Corriger les horaires du cabinet »</div></article>
+          <article class="glossary-card"><div class="glossary-top"><span>03</span><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></div><h3>Branche</h3><p class="glossary-translation">ou espace d’essai</p><p>Un espace pour préparer une modification sans toucher à la version principale.</p><div class="glossary-example">« Essayer une version plus courte »</div></article>
+          <article class="glossary-card"><div class="glossary-top"><span>04</span><svg class="icon" aria-hidden="true"><use href="#i-pull"/></svg></div><h3>Pull request</h3><p class="glossary-translation">ou demande de relecture</p><p>Une proposition de modification que l’on commente avant de l’intégrer au projet.</p><div class="glossary-example">« Peux-tu relire ma nouvelle fiche ? »</div></article>
+        </div>
+        <p class="glossary-footer"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Si vous comprenez « classeur », « sauvegarde », « brouillon » et « relecture », vous avez déjà les bases.</p>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="premier-projet" aria-labelledby="project-title">
+      <div class="page-shell">
+        <div class="section-heading heading-split">
+          <div><p class="eyebrow"><span></span> 05 — Passer à la pratique</p><h2 id="project-title">Votre premier dépôt,<br><em>dans le navigateur.</em></h2></div>
+          <p>Comptez environ 15 minutes. Aucun logiciel à installer : tout se fait sur le site de GitHub.</p>
+        </div>
+        <div class="starter-grid">
+          <div class="checklist-card">
+            <div class="checklist-header"><div><span class="card-kicker">VOTRE CHECK-LIST</span><h3>Créer un dépôt privé d’essai</h3></div><span class="checklist-count" id="checklist-count" aria-live="polite">0 / 5</span></div>
+            <div class="checklist-progress" aria-hidden="true"><span id="checklist-progress-bar"></span></div>
+            <form id="starter-checklist">
+              <label class="checklist-item"><input type="checkbox" name="step" value="account"><span class="custom-checkbox"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="step-number">1</span><span><strong>Créez votre compte GitHub</strong><small>Sur github.com, avec une adresse e-mail professionnelle si votre structure l’autorise.</small></span></label>
+              <label class="checklist-item"><input type="checkbox" name="step" value="repository"><span class="custom-checkbox"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="step-number">2</span><span><strong>Cliquez sur « New repository »</strong><small>Nommez-le <code>fiches-du-cabinet</code>, sans espace ni donnée patient.</small></span></label>
+              <label class="checklist-item"><input type="checkbox" name="step" value="private"><span class="custom-checkbox"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="step-number">3</span><span><strong>Choisissez « Private »</strong><small>Pour vos premiers essais, limitez la visibilité aux personnes invitées.</small></span></label>
+              <label class="checklist-item"><input type="checkbox" name="step" value="readme"><span class="custom-checkbox"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="step-number">4</span><span><strong>Créez le fichier README.md</strong><small>Il présente l’objectif du projet et ses règles d’utilisation.</small></span></label>
+              <label class="checklist-item"><input type="checkbox" name="step" value="commit"><span class="custom-checkbox"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="step-number">5</span><span><strong>Enregistrez avec « Commit changes »</strong><small>Ajoutez un message simple : « Créer la présentation du projet ».</small></span></label>
+            </form>
+            <button class="reset-checklist" id="reset-checklist" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Réinitialiser la check-list</button>
+          </div>
+
+          <aside class="readme-card">
+            <div class="readme-heading"><div><span class="card-kicker">VOTRE PREMIER FICHIER</span><h3>README.md</h3></div><button class="copy-button" type="button" data-copy-target="readme-sample" aria-label="Copier le contenu du README"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier</span></button></div>
+            <pre id="readme-sample"><code># Fiches du cabinet
+
+Documents administratifs relus
+avant diffusion.
+
+## Règles du projet
+- Aucune donnée patient identifiable
+- Une relecture avant validation
+- Un message pour chaque version
+
+## Version de référence
+À compléter après relecture.</code></pre>
+            <div class="readme-note"><svg class="icon" aria-hidden="true"><use href="#i-commit"/></svg><p><strong>Un commit = un point de sauvegarde.</strong><br>Son message raconte le « pourquoi », pas seulement le « quoi ».</p></div>
+            <a class="button button-primary button-full" href="https://github.com/new" target="_blank" rel="noopener noreferrer">Ouvrir GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            <p class="readme-footnote">Un nouvel onglet s’ouvrira. Ce guide ne collecte aucune information.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white safety-section" id="securite" aria-labelledby="safety-title">
+      <div class="page-shell">
+        <div class="safety-card">
+          <div class="safety-symbol"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span aria-hidden="true">!</span></div>
+          <div class="safety-copy"><p class="eyebrow"><span></span> Patients d’abord</p><h2 id="safety-title">Le réflexe indispensable :<br><em>aucun patient identifiable.</em></h2><p>GitHub n’est pas un dossier médical. Ne déposez jamais de données de santé identifiantes, de mots de passe ou de clés API dans un dépôt ou une conversation IA.</p></div>
+          <ul class="safety-rules">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span><strong>« Privé » ne veut pas dire anonyme.</strong> Cela ne garantit pas, à lui seul, la conformité de votre usage.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span><strong>Faites valider avant usage.</strong> Contenus cliniques, scripts et outils doivent être relus par les personnes compétentes.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>En cas de doute, arrêtez.</strong> Consultez le référent numérique ou le délégué à la protection des données de votre structure.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="faq" aria-labelledby="faq-title">
+      <div class="page-shell faq-grid">
+        <div class="faq-heading"><p class="eyebrow"><span></span> Questions fréquentes</p><h2 id="faq-title">Les doutes<br><em>du premier jour.</em></h2><p>Les réponses courtes pour lever les derniers freins.</p><button class="text-link print-button" type="button" data-print><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg> Imprimer ce guide</button></div>
+        <div class="faq-list">
+          <details><summary><span>Faut-il savoir coder pour utiliser GitHub ?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Non. La création de fichiers, les modifications et les relectures peuvent se faire dans le navigateur. Le code n’est nécessaire que si votre projet contient un script ou une application.</p></div></details>
+          <details><summary><span>GitHub est-il payant ?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>GitHub propose une offre gratuite suffisante pour découvrir la plateforme, avec notamment des dépôts privés. Vérifiez les limites et conditions actuelles avant un usage professionnel.</p></div></details>
+          <details><summary><span>Mes fichiers sont-ils automatiquement publics ?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Non : vous choisissez la visibilité du dépôt. « Public » permet à tout le monde de le voir ; « Private » limite l’accès aux comptes autorisés. Dans les deux cas, n’y placez aucune donnée patient identifiable.</p></div></details>
+          <details><summary><span>Quelle différence avec Drive ou Dropbox ?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Ces outils sont très bien pour stocker et partager des documents. GitHub ajoute un historique détaillé, des comparaisons ligne par ligne, des branches et des relectures — particulièrement utiles pour du texte structuré et du code.</p></div></details>
+          <details><summary><span>Dois-je utiliser une IA pour bénéficier de GitHub ?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Pas du tout. GitHub fonctionne très bien sans IA. L’IA peut seulement vous aider à créer une première ébauche ; l’historique, la relecture et la validation restent sous votre responsabilité.</p></div></details>
+          <details><summary><span>Peut-on publier un site avec GitHub ?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Oui, avec GitHub Pages. C’est précisément ce qui permet de partager ce guide par une simple URL, sans serveur à administrer. La publication d’un dépôt privé sur Pages demande une attention particulière à son contenu.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="cta-decoration cta-decoration-left" aria-hidden="true"></div><div class="cta-decoration cta-decoration-right" aria-hidden="true"></div>
+      <div class="page-shell final-cta-inner">
+        <span class="cta-icon"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span>
+        <p class="eyebrow eyebrow-light"><span></span> Votre premier pas <span></span></p>
+        <h2 id="cta-title">Un petit projet utile vaut mieux<br>qu’un <em>grand projet parfait.</em></h2>
+        <p>Choisissez une fiche administrative, créez votre dépôt privé<br class="desktop-break"> et invitez un collègue à la relire.</p>
+        <div class="cta-actions"><a class="button button-light" href="https://github.com/new" target="_blank" rel="noopener noreferrer">Créer mon dépôt sur GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><button class="button button-ghost-light" type="button" data-share><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Partager ce guide</button></div>
+        <small>Ce site est lui-même hébergé avec GitHub Pages.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-grid">
+      <div><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 10v20M12 15c8 0 6-6 16-6M12 25c8 0 6 6 16 6"/><circle cx="12" cy="8" r="3"/><circle cx="12" cy="32" r="3"/><circle cx="30" cy="7" r="3"/><circle cx="30" cy="33" r="3"/></svg></span><span class="brand-copy"><strong>GitHub</strong><span>pour mon boomer</span></span></a><p>Un guide indépendant, pédagogique et sans jargon<br>pour les médecins généralistes curieux.</p></div>
+      <nav class="footer-nav" aria-label="Navigation de pied de page"><div><strong>Comprendre</strong><a href="#declic">Chat ou GitHub ?</a><a href="#versions">Versions & IA</a><a href="#lexique">Lexique</a></div><div><strong>Pratiquer</strong><a href="#cas-concrets">Cas concrets</a><a href="#premier-projet">Premier dépôt</a><a href="#securite">Confidentialité</a></div></nav>
+      <div class="footer-meta"><a href="https://github.com/sigmoidoscopy/githubpourdemiboomer" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Voir le projet sur GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><button type="button" data-share><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Partager</button><a href="#top">Retour en haut <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></div>
+    </div>
+    <div class="page-shell footer-bottom"><p>© <span id="current-year">2025</span> · Exemples fictifs, à adapter et faire valider.</p><p>Aucune donnée patient · Aucun traceur · Fait pour être partagé</p></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
