@@ -6,6 +6,8 @@ Le guide utilise des exemples administratifs fictifs pour montrer concrètement 
 
 ## Contenu du guide
 
+- définition simple de GitHub comme classeur partagé avec historique ;
+- trois comparaisons avant/après : retrouver, faire relire et restaurer ;
 - différence entre une conversation IA et un projet GitHub ;
 - démonstration interactive de trois versions d’une fiche ;
 - distinction entre la version du modèle d’IA et la version du fichier ;
