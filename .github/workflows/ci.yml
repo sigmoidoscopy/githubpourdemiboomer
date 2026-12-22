@@ -1,0 +1,29 @@
+name: Vérifier le site
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Exécuter les tests structurels
+        run: python3 -m unittest discover -s tests -v
+      - name: Vérifier la syntaxe JavaScript
+        run: node --check script.js
