@@ -88,6 +88,12 @@ class SiteTests(unittest.TestCase):
         for version, panel_id in self.parser.tabs.items():
             self.assertEqual(self.parser.panels[version], panel_id)
 
+    def test_value_proposition_precedes_technical_explanations(self):
+        self.assertLess(self.html.index('id="interet"'), self.html.index('id="declic"'))
+        self.assertIn('GitHub est un <strong>classeur partagé</strong>', self.html)
+        self.assertEqual(self.html.count('class="value-card"'), 3)
+        self.assertIn('href="#interet">Pourquoi GitHub ?</a>', self.html)
+
     def test_social_card_png_dimensions(self):
         data = (ROOT / "assets" / "social-card.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")

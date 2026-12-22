@@ -1017,6 +1017,172 @@ label {
 }
 
 
+.value-section {
+  border-bottom: 1px solid #e5e2d8;
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.value-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(23, 63, 53, 0.04);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.value-card:hover {
+  border-color: #b9ccbe;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-4px);
+}
+
+.value-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.value-card-heading .card-kicker {
+  text-align: right;
+}
+
+.value-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--green);
+  background: var(--mint-light);
+  border-radius: 12px;
+}
+
+.value-card h3 {
+  min-height: 58px;
+  margin-bottom: 12px;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.value-scenario {
+  min-height: 66px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.value-before,
+.value-after {
+  min-height: 124px;
+  padding: 15px 16px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+}
+
+.value-before {
+  color: #685f55;
+  background: #f2f0e9;
+  border: 1px solid #e5e1d7;
+  border-left: 3px solid #b8a99a;
+}
+
+.value-after {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  background: var(--mint-light);
+  border: 1px solid #d5e4d8;
+  border-left: 3px solid var(--green-bright);
+}
+
+.value-before > span,
+.value-after > span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.value-before p,
+.value-after p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.value-outcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: auto 0 0;
+  padding-top: 20px;
+  color: var(--green);
+  font-size: 0.78rem;
+}
+
+.value-outcome .icon {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 2px;
+}
+
+.value-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 26px 30px;
+  color: #d8e7de;
+  background: var(--ink);
+  border-radius: var(--radius-md);
+}
+
+.value-summary-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  color: #b9d8c8;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.value-summary .card-kicker {
+  color: #a9c8b8;
+}
+
+.value-summary p {
+  margin: 5px 0 0;
+  color: var(--white);
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.value-summary .text-link {
+  color: var(--white);
+  border-color: #7fa291;
+  white-space: nowrap;
+}
+
+.value-summary .text-link:hover {
+  border-color: var(--coral);
+}
+
 .comparison-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
@@ -1147,48 +1313,6 @@ label {
   background: var(--coral-light);
   border: 1px solid #f0d4c6;
   border-radius: 50%;
-}
-
-.benefit-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-  margin-top: 54px;
-}
-
-.benefit-card {
-  position: relative;
-  padding: 32px 28px 28px;
-  border-top: 1px solid var(--line);
-}
-
-.benefit-number {
-  position: absolute;
-  top: 30px;
-  right: 26px;
-  color: #5f6f67;
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
-  font-style: italic;
-}
-
-.benefit-icon {
-  width: 1.7rem;
-  height: 1.7rem;
-  margin-bottom: 22px;
-  color: var(--coral-dark);
-}
-
-.benefit-card h3 {
-  margin-bottom: 12px;
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
-.benefit-card p {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 0.85rem;
 }
 
 
@@ -2664,6 +2788,19 @@ label {
 
 
 @media (max-width: 1100px) {
+  .value-card {
+    padding: 24px;
+  }
+
+  .value-summary {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .value-summary .text-link {
+    grid-column: 2;
+    justify-self: start;
+  }
+
   .main-nav {
     gap: 20px;
   }
@@ -2733,6 +2870,25 @@ label {
 }
 
 @media (max-width: 900px) {
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .value-card {
+    padding: 30px;
+  }
+
+  .value-card h3,
+  .value-scenario,
+  .value-before,
+  .value-after {
+    min-height: 0;
+  }
+
+  .value-outcome {
+    margin: 0;
+  }
+
   .section {
     padding: 88px 0;
   }
@@ -2834,10 +2990,6 @@ label {
     transform: rotate(90deg);
   }
 
-  .benefit-grid {
-    gap: 12px;
-  }
-
   .version-panel {
     grid-template-columns: 1fr;
   }
@@ -2893,6 +3045,24 @@ label {
 }
 
 @media (max-width: 720px) {
+  .value-card {
+    padding: 24px 20px;
+  }
+
+  .value-summary {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .value-summary-icon {
+    display: none;
+  }
+
+  .value-summary .text-link {
+    grid-column: auto;
+    white-space: normal;
+  }
+
   .page-shell,
   .nav-shell {
     width: min(100% - 34px, 1180px);
@@ -2969,18 +3139,9 @@ label {
     border-bottom: 1px solid rgba(23, 63, 53, 0.1);
   }
 
-  .benefit-grid,
   .model-code-grid,
   .use-case-grid {
     grid-template-columns: 1fr;
-  }
-
-  .benefit-grid {
-    margin-top: 34px;
-  }
-
-  .benefit-card {
-    padding: 26px 12px;
   }
 
   .comparison-card {
@@ -3306,7 +3467,7 @@ label {
   }
 
   .comparison-grid,
-  .benefit-grid,
+  .value-grid,
   .use-case-grid,
   .model-code-grid,
   .glossary-grid {
@@ -3318,6 +3479,7 @@ label {
   }
 
   .comparison-card,
+  .value-summary,
   .github-card,
   .section-dark,
   .glossary-card,
@@ -3339,7 +3501,7 @@ label {
   }
 
   .comparison-card,
-  .benefit-card,
+  .value-card,
   .use-case-card,
   .glossary-card,
   .model-code-card,
@@ -3411,6 +3573,19 @@ label {
 
   .faq-plus {
     display: none;
+  }
+
+  .value-summary p,
+  .value-summary .card-kicker,
+  .value-summary .text-link,
+  .value-before,
+  .value-after {
+    color: #000;
+    background: #fff;
+  }
+
+  .value-summary {
+    border: 1px solid #bbb;
   }
 
   a {
