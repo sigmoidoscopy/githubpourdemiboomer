@@ -88,6 +88,12 @@ class SiteTests(unittest.TestCase):
         for version, panel_id in self.parser.tabs.items():
             self.assertEqual(self.parser.panels[version], panel_id)
 
+    def test_ai_tabs_note_is_at_beginning(self):
+        self.assertLess(self.html.index('class="ai-tabs-note"'), self.html.index('id="interet"'))
+        self.assertIn('Chat seul ou Code + GitHub ?', self.html)
+        self.assertIn('selon les accès autorisés', self.html)
+        self.assertIn('comparer et restaurer les versions', self.html)
+
     def test_value_proposition_precedes_technical_explanations(self):
         self.assertLess(self.html.index('id="interet"'), self.html.index('id="declic"'))
         self.assertIn('GitHub est un <strong>classeur partagé</strong>', self.html)
