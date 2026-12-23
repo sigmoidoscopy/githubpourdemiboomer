@@ -7,6 +7,7 @@ Le guide utilise des exemples administratifs fictifs pour montrer concrètement 
 ## Contenu du guide
 
 - définition simple de GitHub comme classeur partagé avec historique ;
+- intérêt des onglets Code et GitHub des chatbots par rapport au chat seul ;
 - trois comparaisons avant/après : retrouver, faire relire et restaurer ;
 - différence entre une conversation IA et un projet GitHub ;
 - démonstration interactive de trois versions d’une fiche ;
